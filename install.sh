@@ -93,8 +93,8 @@ if [ -n "${BOOTENTRY_NAME}" ]; then
     done
 
     ESP_PART="$( findmnt -n -o SOURCE -T "${EFI_DIR}" )"
-    DISK="/dev/$( lsblk -nd -o PKNAME "${ESP_PART}" )"
-    ESP_PART_NUM="$( lsblk -nd -o PARTN "${ESP_PART}" )"
+    DISK="$( lsblk -dnpr -o PKNAME "${ESP_PART}" )"
+    ESP_PART_NUM="$( lsblk -dnpr -o PARTN "${ESP_PART}" )"
     RELATIVE_EFI_DIR="${EFI_DIR#${ESP_DIR}}"
     efibootmgr --unicode --create --label "${BOOTENTRY_NAME}" --disk "${DISK}" --part "${ESP_PART_NUM}" --loader "${RELATIVE_EFI_DIR}/BOOTX64.EFI"
 fi
